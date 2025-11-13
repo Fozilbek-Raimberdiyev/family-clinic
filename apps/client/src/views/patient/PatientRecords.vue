@@ -37,6 +37,14 @@
     >
       <a-spin :spinning="recordDetailLoading">
         <template v-if="selectedRecord">
+          <div style="text-align: center; margin-bottom: 24px;">
+            <a-avatar
+              :size="120"
+              :src="doctorProfilePicture"
+            >
+              <template #icon><UserOutlined /></template>
+            </a-avatar>
+          </div>
           <a-descriptions title="Doctor Information" :column="2" bordered class="mb-4">
             <a-descriptions-item label="Doctor">
               Dr. {{ selectedRecord.doctor?.firstName }} {{ selectedRecord.doctor?.lastName }}
@@ -88,10 +96,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, computed } from 'vue';
 import { medicalExaminationApi } from '../../api/medical-examination';
 import { message } from 'ant-design-vue';
 import dayjs from 'dayjs';
+import { UserOutlined } from '@ant-design/icons-vue';
 
 const records = ref([]);
 const loadingRecords = ref(false);
@@ -141,6 +150,14 @@ const formatDate = (date?: string) => {
   if (!date) return 'N/A';
   return dayjs(date).format('YYYY-MM-DD HH:mm');
 };
+
+const doctorProfilePicture = computed(() => {
+  if (selectedRecord.value?.doctor?.profilePicture) {
+    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+    return `${apiUrl}${selectedRecord.value.doctor.profilePicture}`;
+  }
+  return null;
+});
 </script>
 
 <style scoped>

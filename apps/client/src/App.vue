@@ -50,7 +50,7 @@ const themeConfig = {
 const currentRoute = computed(() => route.name);
 
 const isPortalRoute = computed(() => {
-  return route.path.startsWith('/portal/doctor') || route.path.startsWith('/portal/patient');
+  return route.path.startsWith('/portal/doctor') || route.path.startsWith('/portal/patient') || route.path.startsWith('/portal/admin');
 });
 
 const menuItems = computed(() => {

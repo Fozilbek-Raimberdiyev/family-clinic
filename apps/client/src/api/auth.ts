@@ -29,6 +29,10 @@ export interface AuthResponse {
 export const authApi = {
   login: (data: LoginDto) => apiClient.post<AuthResponse>('/auth/login', data),
   getMe: () => apiClient.get('/auth/me'),
+  changePassword: (data: { currentPassword: string; newPassword: string }) =>
+    apiClient.patch('/auth/change-password', data),
+  changeEmail: (data: { newEmail: string; password: string }) =>
+    apiClient.patch('/auth/change-email', data),
 };
 
 export const adminApi = {

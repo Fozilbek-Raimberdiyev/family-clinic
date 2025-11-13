@@ -43,3 +43,6 @@ dist/
 *.sqlite
 *.db
 
+# Uploads
+apps/server/uploads/
+

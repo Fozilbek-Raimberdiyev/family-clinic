@@ -13,6 +13,14 @@ apiClient.interceptors.request.use((config) => {
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
+  // Remove Content-Type header for FormData to let browser set it with boundary
+  if (config.data instanceof FormData) {
+    // Delete the Content-Type header so browser can set it with boundary
+    if (config.headers) {
+      delete config.headers['Content-Type'];
+      delete config.headers['content-type'];
+    }
+  }
   return config;
 });
 

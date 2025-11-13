@@ -40,6 +40,12 @@
           </template>
           Medical Records
         </a-menu-item>
+        <a-menu-item key="doctor-settings">
+          <template #icon>
+            <SettingOutlined />
+          </template>
+          Settings
+        </a-menu-item>
       </a-menu>
     </a-layout-sider>
     <a-layout>
@@ -53,6 +59,13 @@
           <MenuFoldOutlined v-else />
         </a-button>
         <div style="display: flex; align-items: center; gap: 16px;">
+          <a-avatar
+            :size="32"
+            :src="doctorProfilePicture"
+            style="margin-right: 8px;"
+          >
+            <template #icon><UserOutlined /></template>
+          </a-avatar>
           <span>Dr. {{ authStore.user?.doctor?.firstName }} {{ authStore.user?.doctor?.lastName }}</span>
           <a-button type="primary" danger @click="handleLogout">Logout</a-button>
         </div>
@@ -65,7 +78,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue';
+import { ref, watch, computed } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import { useAuthStore } from '../stores/auth';
 import {
@@ -73,6 +86,8 @@ import {
   TeamOutlined,
   FileTextOutlined,
   BookOutlined,
+  SettingOutlined,
+  UserOutlined,
   MenuUnfoldOutlined,
   MenuFoldOutlined,
 } from '@ant-design/icons-vue';
@@ -91,6 +106,7 @@ const routeToMenuKey: Record<string, string> = {
   'doctor-families': 'doctor-families',
   'doctor-requests': 'doctor-requests',
   'doctor-records': 'doctor-records',
+  'doctor-settings': 'doctor-settings',
 };
 
 watch(
@@ -110,6 +126,14 @@ const handleMenuClick = ({ key }: { key: string }) => {
 const handleLogout = () => {
   authStore.logout();
 };
+
+const doctorProfilePicture = computed(() => {
+  if (authStore.user?.doctor?.profilePicture) {
+    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+    return `${apiUrl}${authStore.user.doctor.profilePicture}`;
+  }
+  return null;
+});
 </script>
 
 <style scoped>

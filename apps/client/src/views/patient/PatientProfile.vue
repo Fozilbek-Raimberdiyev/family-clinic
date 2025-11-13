@@ -4,6 +4,14 @@
       <a-col :xs="24" :md="12">
         <a-card title="My Information">
           <a-spin :spinning="loading">
+            <div style="text-align: center; margin-bottom: 24px;" v-if="patientProfile">
+              <a-avatar
+                :size="120"
+                :src="profilePictureUrl"
+              >
+                <template #icon><UserOutlined /></template>
+              </a-avatar>
+            </div>
             <a-descriptions :column="1" bordered v-if="patientProfile">
               <a-descriptions-item label="Name">
                 {{ patientProfile.firstName }} {{ patientProfile.lastName }}
@@ -56,12 +64,24 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, computed } from 'vue';
 import apiClient from '../../api/client';
 import { message } from 'ant-design-vue';
+import { UserOutlined } from '@ant-design/icons-vue';
+import { useAuthStore } from '../../stores/auth';
+
+const authStore = useAuthStore();
 
 const patientProfile = ref<any>(null);
 const loading = ref(false);
+
+const profilePictureUrl = computed(() => {
+  if (patientProfile.value?.profilePicture) {
+    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+    return `${apiUrl}${patientProfile.value.profilePicture}`;
+  }
+  return null;
+});
 
 onMounted(async () => {
   await loadProfile();

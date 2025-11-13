@@ -62,13 +62,24 @@ export const useAuthStore = defineStore('auth', () => {
   };
 
   // Initialize from localStorage
-  const initAuth = () => {
+  const initAuth = async () => {
     const storedToken = localStorage.getItem('token');
     const storedUser = localStorage.getItem('user');
     
     if (storedToken && storedUser) {
       token.value = storedToken;
       user.value = JSON.parse(storedUser);
+      // Refresh user data from server to get latest profile picture
+      try {
+        const response = await authApi.getMe();
+        if (response.data) {
+          user.value = response.data;
+          localStorage.setItem('user', JSON.stringify(response.data));
+        }
+      } catch (error) {
+        // If refresh fails, keep stored user data
+        console.warn('Failed to refresh user data:', error);
+      }
     }
   };
 

@@ -33,6 +33,14 @@
       destroy-on-close
     >
       <template v-if="selectedPatient">
+        <div style="text-align: center; margin-bottom: 24px;">
+          <a-avatar
+            :size="120"
+            :src="selectedPatientProfilePicture"
+          >
+            <template #icon><UserOutlined /></template>
+          </a-avatar>
+        </div>
         <a-descriptions title="Personal Information" :column="2" bordered class="mb-4">
           <a-descriptions-item label="Name">
             {{ selectedPatient.firstName }} {{ selectedPatient.lastName }}
@@ -77,10 +85,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, computed } from 'vue';
 import { medicalExaminationApi } from '../../api/medical-examination';
 import { message } from 'ant-design-vue';
 import dayjs from 'dayjs';
+import { UserOutlined } from '@ant-design/icons-vue';
 
 const patients = ref([]);
 const loadingPatients = ref(false);
@@ -124,6 +133,14 @@ const formatDate = (date?: string) => {
   if (!date) return 'N/A';
   return dayjs(date).format('YYYY-MM-DD');
 };
+
+const selectedPatientProfilePicture = computed(() => {
+  if (selectedPatient.value?.profilePicture) {
+    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+    return `${apiUrl}${selectedPatient.value.profilePicture}`;
+  }
+  return null;
+});
 </script>
 
 <style scoped>

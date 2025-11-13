@@ -33,11 +33,22 @@
 
       <a-row :gutter="16">
         <a-col :span="12">
-          <a-form-item label="Specialization" name="specialization">
-            <a-input
-              v-model:value="formData.specialization"
-              placeholder="Enter specialization"
-            />
+          <a-form-item label="Specialization" name="specializationId">
+            <a-select
+              v-model:value="formData.specializationId"
+              placeholder="Select specialization"
+              :loading="loadingSpecializations"
+              show-search
+              :filter-option="filterSpecializationOption"
+            >
+              <a-select-option
+                v-for="specialization in specializations"
+                :key="specialization.id"
+                :value="specialization.id"
+              >
+                {{ specialization.name }}
+              </a-select-option>
+            </a-select>
           </a-form-item>
         </a-col>
         <a-col :span="12">
@@ -90,9 +101,10 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, computed } from 'vue';
+import { ref, watch, computed, onMounted } from 'vue';
 import { message } from 'ant-design-vue';
 import { useDoctorStore } from '../stores/doctor';
+import { referenceApi, type Specialization } from '../api/reference';
 import type { Doctor } from '../api/family';
 
 const props = defineProps<{
@@ -107,6 +119,8 @@ const emit = defineEmits<{
 
 const doctorStore = useDoctorStore();
 const formRef = ref();
+const specializations = ref<Specialization[]>([]);
+const loadingSpecializations = ref(false);
 
 const isOpen = computed({
   get: () => props.open,
@@ -116,6 +130,7 @@ const isOpen = computed({
 const formData = ref({
   firstName: '',
   lastName: '',
+  specializationId: '',
   specialization: '',
   licenseNumber: '',
   phoneNumber: '',
@@ -127,7 +142,7 @@ const formData = ref({
 const rules = {
   firstName: [{ required: true, message: 'Please enter first name' }],
   lastName: [{ required: true, message: 'Please enter last name' }],
-  specialization: [{ required: true, message: 'Please enter specialization' }],
+  specializationId: [{ required: true, message: 'Please select specialization' }],
   licenseNumber: [{ required: true, message: 'Please enter license number' }],
 };
 
@@ -138,6 +153,7 @@ watch(
       formData.value = {
         firstName: doctor.firstName || '',
         lastName: doctor.lastName || '',
+        specializationId: (doctor as any).specializationId || '',
         specialization: doctor.specialization || '',
         licenseNumber: doctor.licenseNumber || '',
         phoneNumber: doctor.phoneNumber || '',
@@ -149,6 +165,7 @@ watch(
       formData.value = {
         firstName: '',
         lastName: '',
+        specializationId: '',
         specialization: '',
         licenseNumber: '',
         phoneNumber: '',
@@ -183,5 +200,28 @@ const handleSubmit = async () => {
 const handleCancel = () => {
   isOpen.value = false;
 };
+
+const filterSpecializationOption = (input: string, option: any) => {
+  const specialization = specializations.value.find((s) => s.id === option.value);
+  if (!specialization) return false;
+  const searchText = input.toLowerCase();
+  return specialization.name.toLowerCase().includes(searchText);
+};
+
+const loadSpecializations = async () => {
+  try {
+    loadingSpecializations.value = true;
+    const response = await referenceApi.getSpecializations();
+    specializations.value = response.data;
+  } catch (error) {
+    message.error('Failed to load specializations');
+  } finally {
+    loadingSpecializations.value = false;
+  }
+};
+
+onMounted(() => {
+  loadSpecializations();
+});
 </script>
 

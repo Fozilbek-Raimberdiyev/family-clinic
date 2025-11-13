@@ -54,13 +54,35 @@
 
       <a-row :gutter="16">
         <a-col :span="12">
+          <a-form-item label="Nation" name="nationId">
+            <a-select
+              v-model:value="formData.nationId"
+              placeholder="Select nation"
+              :loading="loadingNations"
+              show-search
+              :filter-option="filterNationOption"
+            >
+              <a-select-option
+                v-for="nation in nations"
+                :key="nation.id"
+                :value="nation.id"
+              >
+                {{ nation.name }} {{ nation.code ? `(${nation.code})` : '' }}
+              </a-select-option>
+            </a-select>
+          </a-form-item>
+        </a-col>
+        <a-col :span="12">
           <a-form-item label="National ID" name="nationalId">
             <a-input
               v-model:value="formData.nationalId"
-              placeholder="Enter national ID"
+              placeholder="Enter national ID (optional)"
             />
           </a-form-item>
         </a-col>
+      </a-row>
+
+      <a-row :gutter="16">
         <a-col :span="12">
           <a-form-item label="Relationship" name="relationshipType">
             <a-select
@@ -163,6 +185,7 @@ import { ref, watch, computed, onMounted } from 'vue';
 import { message } from 'ant-design-vue';
 import { useUserStore } from '../stores/user';
 import { useFamilyStore } from '../stores/family';
+import { referenceApi, type Nation } from '../api/reference';
 import dayjs, { type Dayjs } from 'dayjs';
 import type { User } from '../api/family';
 
@@ -180,6 +203,8 @@ const emit = defineEmits<{
 const userStore = useUserStore();
 const familyStore = useFamilyStore();
 const formRef = ref();
+const nations = ref<Nation[]>([]);
+const loadingNations = ref(false);
 
 const isOpen = computed({
   get: () => props.open,
@@ -191,6 +216,7 @@ const formData = ref({
   lastName: '',
   dateOfBirth: null as Dayjs | null,
   gender: 'male' as 'male' | 'female' | 'other',
+  nationId: '',
   nationalId: '',
   phoneNumber: '',
   email: '',
@@ -207,7 +233,7 @@ const rules = {
   lastName: [{ required: true, message: 'Please enter last name' }],
   dateOfBirth: [{ required: true, message: 'Please select date of birth' }],
   gender: [{ required: true, message: 'Please select gender' }],
-  nationalId: [{ required: true, message: 'Please enter national ID' }],
+  nationId: [{ required: true, message: 'Please select nation' }],
   familyId: [{ required: true, message: 'Please select family' }],
 };
 
@@ -220,6 +246,7 @@ watch(
         lastName: user.lastName || '',
         dateOfBirth: user.dateOfBirth ? dayjs(user.dateOfBirth) : null,
         gender: user.gender,
+        nationId: (user as any).nationId || '',
         nationalId: user.nationalId || '',
         phoneNumber: user.phoneNumber || '',
         email: user.email || '',
@@ -236,6 +263,7 @@ watch(
         lastName: '',
         dateOfBirth: null,
         gender: 'male',
+        nationId: '',
         nationalId: '',
         phoneNumber: '',
         email: '',
@@ -279,10 +307,33 @@ const handleCancel = () => {
   isOpen.value = false;
 };
 
+const filterNationOption = (input: string, option: any) => {
+  const nation = nations.value.find((n) => n.id === option.value);
+  if (!nation) return false;
+  const searchText = input.toLowerCase();
+  return (
+    nation.name.toLowerCase().includes(searchText) ||
+    (nation.code && nation.code.toLowerCase().includes(searchText))
+  );
+};
+
+const loadNations = async () => {
+  try {
+    loadingNations.value = true;
+    const response = await referenceApi.getNations();
+    nations.value = response.data;
+  } catch (error) {
+    message.error('Failed to load nations');
+  } finally {
+    loadingNations.value = false;
+  }
+};
+
 onMounted(() => {
   if (!props.familyId) {
     familyStore.fetchFamilies();
   }
+  loadNations();
 });
 </script>
 

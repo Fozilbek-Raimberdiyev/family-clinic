@@ -9,6 +9,7 @@ import Doctors from '../views/Doctors.vue';
 import AdminPortal from '../views/AdminPortal.vue';
 import AdminDashboard from '../views/AdminDashboard.vue';
 import AdminUserManagement from '../views/AdminUserManagement.vue';
+import AdminPortalLayout from '../components/AdminPortalLayout.vue';
 import DoctorPortalLayout from '../components/DoctorPortalLayout.vue';
 import PatientPortalLayout from '../components/PatientPortalLayout.vue';
 import DoctorDashboard from '../views/doctor/DoctorDashboard.vue';
@@ -20,6 +21,7 @@ import PatientDashboard from '../views/patient/PatientDashboard.vue';
 import PatientProfile from '../views/patient/PatientProfile.vue';
 import PatientRequests from '../views/patient/PatientRequests.vue';
 import PatientRecords from '../views/patient/PatientRecords.vue';
+import Settings from '../views/Settings.vue';
 
 const router = createRouter({
   history: createWebHistory(),
@@ -29,36 +31,6 @@ const router = createRouter({
       name: 'login',
       component: Login,
       meta: { public: true },
-    },
-    {
-      path: '/',
-      name: 'home',
-      component: Home,
-      beforeEnter: requireAuth,
-    },
-    {
-      path: '/families',
-      name: 'families',
-      component: Families,
-      beforeEnter: requireAuth,
-    },
-    {
-      path: '/families/:id',
-      name: 'family-detail',
-      component: FamilyDetail,
-      beforeEnter: requireAuth,
-    },
-    {
-      path: '/users',
-      name: 'users',
-      component: Users,
-      beforeEnter: requireAuth,
-    },
-    {
-      path: '/doctors',
-      name: 'doctors',
-      component: Doctors,
-      beforeEnter: requireAuth,
     },
     {
       path: '/portal/doctor',
@@ -90,6 +62,11 @@ const router = createRouter({
           name: 'doctor-records',
           component: DoctorRecords,
         },
+        {
+          path: 'settings',
+          name: 'doctor-settings',
+          component: Settings,
+        },
       ],
     },
     {
@@ -117,25 +94,59 @@ const router = createRouter({
           name: 'patient-records',
           component: PatientRecords,
         },
+        {
+          path: 'settings',
+          name: 'patient-settings',
+          component: Settings,
+        },
       ],
     },
     {
       path: '/portal/admin',
-      name: 'admin-portal',
-      component: AdminPortal,
+      component: AdminPortalLayout,
       beforeEnter: requireRole(['admin']),
-    },
-    {
-      path: '/portal/admin/dashboard',
-      name: 'admin-dashboard',
-      component: AdminDashboard,
-      beforeEnter: requireRole(['admin']),
-    },
-    {
-      path: '/admin/users',
-      name: 'admin-users',
-      component: AdminUserManagement,
-      beforeEnter: requireRole(['admin']),
+      children: [
+        {
+          path: '',
+          name: 'admin-portal',
+          component: AdminPortal,
+        },
+        {
+          path: 'dashboard',
+          name: 'admin-dashboard',
+          component: AdminDashboard,
+        },
+        {
+          path: 'settings',
+          name: 'admin-settings',
+          component: Settings,
+        },
+        {
+          path: 'users',
+          name: 'admin-users',
+          component: AdminUserManagement,
+        },
+        {
+          path: 'families',
+          name: 'families',
+          component: Families,
+        },
+        {
+          path: 'families/:id',
+          name: 'family-detail',
+          component: FamilyDetail,
+        },
+        {
+          path: 'users-list',
+          name: 'users',
+          component: Users,
+        },
+        {
+          path: 'doctors',
+          name: 'doctors',
+          component: Doctors,
+        },
+      ],
     },
   ],
 });
