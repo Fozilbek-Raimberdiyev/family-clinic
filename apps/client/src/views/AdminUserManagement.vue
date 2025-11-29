@@ -2,10 +2,10 @@
   <div class="admin-user-management-container">
     <a-card class="mb-6">
       <template #title>
-        <h2 class="text-2xl font-bold m-0">User & Doctor Management</h2>
+        <h2 class="text-2xl font-bold m-0">Be'mor & Shifokor boshqaruvi</h2>
       </template>
       <a-tabs v-model:activeKey="activeTab">
-        <a-tab-pane key="patient" tab="Add Patient">
+        <a-tab-pane key="patient" tab="Be'mor qo'shish">
           <a-form
             ref="patientFormRef"
             :model="patientForm"
@@ -91,13 +91,13 @@
 
             <a-form-item>
               <a-button type="primary" html-type="submit" :loading="loading">
-                Create Patient
+                Be'mor yaratish
               </a-button>
             </a-form-item>
           </a-form>
         </a-tab-pane>
 
-        <a-tab-pane key="doctor" tab="Add Doctor">
+        <a-tab-pane key="doctor" tab="Shifokor qo'shish">
           <a-form
             ref="doctorFormRef"
             :model="doctorForm"
@@ -159,13 +159,13 @@
 
             <a-form-item>
               <a-button type="primary" html-type="submit" :loading="loading">
-                Create Doctor
+                Shifokor yaratish
               </a-button>
             </a-form-item>
           </a-form>
         </a-tab-pane>
 
-        <a-tab-pane key="attach" tab="Attach Patient to Doctor">
+        <a-tab-pane key="attach" tab="Be'morni shifokorga biriktirish">
           <a-form
             ref="attachFormRef"
             :model="attachForm"
@@ -209,13 +209,13 @@
 
             <a-form-item>
               <a-button type="primary" html-type="submit" :loading="loading">
-                Attach Patient to Doctor
+                Biriktirish
               </a-button>
             </a-form-item>
           </a-form>
         </a-tab-pane>
 
-        <a-tab-pane key="attach-family" tab="Attach Family to Doctor">
+        <a-tab-pane key="attach-family" tab="Shifokorni oilaga biriktirish">
           <a-form
             ref="attachFamilyFormRef"
             :model="attachFamilyForm"
@@ -259,7 +259,7 @@
 
             <a-form-item>
               <a-button type="primary" html-type="submit" :loading="loading">
-                Attach Family to Doctor
+                Biriktirish
               </a-button>
             </a-form-item>
           </a-form>

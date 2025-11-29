@@ -2,7 +2,7 @@
   <a-layout class="doctor-portal-layout">
     <a-layout-sider v-model:collapsed="collapsed" :width="250" theme="light">
       <div class="logo" style="padding: 16px; text-align: center; font-weight: bold; border-bottom: 1px solid #f0f0f0;">
-        Doctor Portal
+       <img src="../assets/images/logo.avif" class="w-40 h-40" alt="">
       </div>
       <a-menu
         v-model:selectedKeys="selectedKeys"
@@ -20,31 +20,31 @@
           <template #icon>
             <TeamOutlined />
           </template>
-          My Patients
+          Be'morlar
         </a-menu-item>
         <a-menu-item key="doctor-families">
           <template #icon>
             <TeamOutlined />
           </template>
-          My Families
+          Oilalar
         </a-menu-item>
         <a-menu-item key="doctor-requests">
           <template #icon>
             <FileTextOutlined />
           </template>
-          Examination Requests
+          Tibbiy ko'rik so'rovlari
         </a-menu-item>
         <a-menu-item key="doctor-records">
           <template #icon>
             <BookOutlined />
           </template>
-          Medical Records
+          Tibbiy ko'rik qaydlari
         </a-menu-item>
         <a-menu-item key="doctor-settings">
           <template #icon>
             <SettingOutlined />
           </template>
-          Settings
+          Sozlamalar
         </a-menu-item>
       </a-menu>
     </a-layout-sider>
@@ -67,7 +67,7 @@
             <template #icon><UserOutlined /></template>
           </a-avatar>
           <span>Dr. {{ authStore.user?.doctor?.firstName }} {{ authStore.user?.doctor?.lastName }}</span>
-          <a-button type="primary" danger @click="handleLogout">Logout</a-button>
+          <a-button type="primary" danger @click="handleLogout">Tizimdan chiqish</a-button>
         </div>
       </a-layout-header>
       <a-layout-content style="margin: 24px; padding: 24px; background: #fff; min-height: calc(100vh - 112px);">

@@ -1,9 +1,11 @@
 <template>
   <a-modal
     v-model:open="isOpen"
-    title="Create Examination Request"
+    title="Tibbiy ko'rik so'rovi yaratish"
     @ok="handleSubmit"
     @cancel="handleCancel"
+    okText="Yaratish"
+    cancelText="Bekor qilish"
     width="600px"
   >
     <a-form
@@ -12,10 +14,10 @@
       :rules="rules"
       layout="vertical"
     >
-      <a-form-item label="Patient" name="patientId">
+      <a-form-item label="Be'mor" name="patientId">
         <a-select
           v-model:value="formData.patientId"
-          placeholder="Select patient"
+          placeholder="Be'morni tanlang"
           show-search
           :filter-option="filterOption"
         >
@@ -29,28 +31,29 @@
         </a-select>
       </a-form-item>
 
-      <a-form-item label="Reason" name="reason">
+      <a-form-item label="Sabab" name="reason">
         <a-textarea
           v-model:value="formData.reason"
-          placeholder="Enter reason for examination"
+          placeholder="Tibbiy ko'rik uchun sabab"
           :rows="3"
         />
       </a-form-item>
 
-      <a-form-item label="Notes" name="notes">
+      <a-form-item label="Izoh" name="notes">
         <a-textarea
           v-model:value="formData.notes"
-          placeholder="Additional notes"
+          placeholder="Qo'shimcha qaydlar"
           :rows="2"
         />
       </a-form-item>
 
-      <a-form-item label="Scheduled Date" name="scheduledDate">
+      <a-form-item label="Rejalashtirilgan sana" name="scheduledDate">
         <a-date-picker
           v-model:value="formData.scheduledDate"
           style="width: 100%"
           format="YYYY-MM-DD"
           show-time
+          placeholder="Sana tanlang"
         />
       </a-form-item>
     </a-form>

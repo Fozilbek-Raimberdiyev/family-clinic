@@ -2,48 +2,48 @@
   <div class="admin-dashboard-container">
     <a-card class="mb-6">
       <template #title>
-        <h2 class="text-2xl font-bold m-0">Admin Dashboard</h2>
+        <!-- <h2 class="text-2xl font-bold m-0">Admin Dashboard</h2> -->
       </template>
-      <p class="text-gray-600">System Overview & Statistics</p>
+      <p class="text-gray-600">Tizim ma'lumotlari & Statistika</p>
     </a-card>
 
     <!-- Statistics Cards -->
     <a-row :gutter="[16, 16]" class="mb-6" v-if="stats">
       <a-col :xs="24" :sm="12" :md="6">
-        <a-statistic title="Total Families" :value="stats.families" />
+        <a-statistic title="Jami oilalar" :value="stats.families" />
       </a-col>
       <a-col :xs="24" :sm="12" :md="6">
-        <a-statistic title="Total Users" :value="stats.users" />
+        <a-statistic title="Jami be'morlar" :value="stats.users" />
       </a-col>
       <a-col :xs="24" :sm="12" :md="6">
-        <a-statistic title="Total Doctors" :value="stats.doctors" />
+        <a-statistic title="Jami shifokorlar" :value="stats.doctors" />
       </a-col>
       <a-col :xs="24" :sm="12" :md="6">
-        <a-statistic title="Total Requests" :value="stats.requests" />
+        <a-statistic title="Jami tibbiy ko'rik so'rovlari" :value="stats.requests" />
       </a-col>
       <a-col :xs="24" :sm="12" :md="6">
-        <a-statistic title="Total Records" :value="stats.records" />
+        <a-statistic title="Jami tibbiy ko'rik qaydlari" :value="stats.records" />
       </a-col>
       <a-col :xs="24" :sm="12" :md="6">
-        <a-statistic title="Pending Requests" :value="stats.requestStatusCounts?.pending || 0" />
+        <a-statistic title="Jarayondagi tibbiy ko'rik so'rovlari" :value="stats.requestStatusCounts?.pending || 0" />
       </a-col>
       <a-col :xs="24" :sm="12" :md="6">
-        <a-statistic title="Accepted Requests" :value="stats.requestStatusCounts?.accepted || 0" />
+        <a-statistic title="Qabul qilingan tibbiy ko'rik so'rovlari" :value="stats.requestStatusCounts?.accepted || 0" />
       </a-col>
       <a-col :xs="24" :sm="12" :md="6">
-        <a-statistic title="Completed Requests" :value="stats.requestStatusCounts?.completed || 0" />
+        <a-statistic title="Yakunlangan tibbiy ko'rik so'rovlari" :value="stats.requestStatusCounts?.completed || 0" />
       </a-col>
     </a-row>
 
     <!-- Charts Row 1 -->
     <a-row :gutter="[16, 16]" class="mb-6" v-if="stats">
       <a-col :xs="24" :md="12">
-        <a-card title="Request Status Distribution">
+        <a-card title="Tibbiy ko'rik so'rovlari">
           <div ref="requestStatusChartRef" style="height: 300px"></div>
         </a-card>
       </a-col>
       <a-col :xs="24" :md="12">
-        <a-card title="Records by Month">
+        <a-card title="Tibbiy ko'rik qaydlari (oy kesimida)">
           <div ref="recordsChartRef" style="height: 300px"></div>
         </a-card>
       </a-col>
@@ -52,12 +52,12 @@
     <!-- Charts Row 2 -->
     <a-row :gutter="[16, 16]" class="mb-6" v-if="stats">
       <a-col :xs="24" :md="12">
-        <a-card title="Requests by Month">
+        <a-card title="Tibbiy ko'rik so'rovlari (oy kesimida)">
           <div ref="requestsChartRef" style="height: 300px"></div>
         </a-card>
       </a-col>
       <a-col :xs="24" :md="12">
-        <a-card title="Families Created by Month">
+        <a-card title="Yaratilgan oilalar (oy kesimida)">
           <div ref="familiesChartRef" style="height: 300px"></div>
         </a-card>
       </a-col>
@@ -115,10 +115,10 @@ const renderCharts = () => {
     }
     requestStatusChart = new Pie(requestStatusChartRef.value, {
       data: [
-        { type: 'Pending', value: stats.value.requestStatusCounts?.pending || 0 },
-        { type: 'Accepted', value: stats.value.requestStatusCounts?.accepted || 0 },
-        { type: 'Rejected', value: stats.value.requestStatusCounts?.rejected || 0 },
-        { type: 'Completed', value: stats.value.requestStatusCounts?.completed || 0 },
+        { type: 'Jarayonda', value: stats.value.requestStatusCounts?.pending || 0 },
+        { type: 'Qabul qilingan', value: stats.value.requestStatusCounts?.accepted || 0 },
+        { type: 'Rad qilingan', value: stats.value.requestStatusCounts?.rejected || 0 },
+        { type: 'Yakunlangan', value: stats.value.requestStatusCounts?.completed || 0 },
       ],
       angleField: 'value',
       colorField: 'type',

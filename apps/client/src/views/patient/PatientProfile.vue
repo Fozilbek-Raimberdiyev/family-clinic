@@ -2,7 +2,7 @@
   <div class="patient-profile-container">
     <a-row :gutter="[16, 16]">
       <a-col :xs="24" :md="12">
-        <a-card title="My Information">
+        <a-card title="Mening ma'lumotlarim">
           <a-spin :spinning="loading">
             <div style="text-align: center; margin-bottom: 24px;" v-if="patientProfile">
               <a-avatar
@@ -13,22 +13,22 @@
               </a-avatar>
             </div>
             <a-descriptions :column="1" bordered v-if="patientProfile">
-              <a-descriptions-item label="Name">
+              <a-descriptions-item label="Ism">
                 {{ patientProfile.firstName }} {{ patientProfile.lastName }}
               </a-descriptions-item>
-              <a-descriptions-item label="Date of Birth">
+              <a-descriptions-item label="Tug'ilgan sana">
                 {{ patientProfile.dateOfBirth }}
               </a-descriptions-item>
-              <a-descriptions-item label="Gender">
-                {{ patientProfile.gender }}
+              <a-descriptions-item label="Jins">
+                {{ patientProfile.gender=='male' ? 'Erkak' : 'Ayol' }}
               </a-descriptions-item>
-              <a-descriptions-item label="National ID">
+              <a-descriptions-item label="Millati">
                 {{ patientProfile.nationalId }}
               </a-descriptions-item>
-              <a-descriptions-item label="Phone">
+              <a-descriptions-item label="Telefon raqami">
                 {{ patientProfile.phoneNumber || 'N/A' }}
               </a-descriptions-item>
-              <a-descriptions-item label="Email">
+              <a-descriptions-item label="Elektron pochta">
                 {{ patientProfile.email || 'N/A' }}
               </a-descriptions-item>
             </a-descriptions>
@@ -37,21 +37,21 @@
       </a-col>
 
       <a-col :xs="24" :md="12">
-        <a-card title="Family Information" v-if="patientProfile?.family">
+        <a-card title="Oila ma'lumotlari" v-if="patientProfile?.family">
           <a-descriptions :column="1" bordered>
-            <a-descriptions-item label="Family Name">
+            <a-descriptions-item label="Oila nomi">
               {{ patientProfile.family.name }}
             </a-descriptions-item>
-            <a-descriptions-item label="Phone">
+            <a-descriptions-item label="Telefon raqami">
               {{ patientProfile.family.phoneNumber || 'N/A' }}
             </a-descriptions-item>
-            <a-descriptions-item label="Address">
+            <a-descriptions-item label="Manzili">
               {{ patientProfile.family.address || 'N/A' }}
             </a-descriptions-item>
-            <a-descriptions-item label="City">
+            <a-descriptions-item label="Shahar/tuman">
               {{ patientProfile.family.city || 'N/A' }}
             </a-descriptions-item>
-            <a-descriptions-item label="Assigned Doctors">
+            <a-descriptions-item label="Biriktirilgan shifokorlar">
               <a-tag v-for="doctor in patientProfile.family.doctors" :key="doctor.id" class="mr-2">
                 Dr. {{ doctor.firstName }} {{ doctor.lastName }}
               </a-tag>

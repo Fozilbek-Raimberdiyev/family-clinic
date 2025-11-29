@@ -2,11 +2,11 @@
   <div class="settings-container">
     <a-card>
       <template #title>
-        <h2 class="text-2xl font-bold m-0">Account Settings</h2>
+        <h2 class="text-2xl font-bold m-0">Foydalanuvchi sozlamalari</h2>
       </template>
 
       <a-tabs v-model:activeKey="activeTab">
-        <a-tab-pane key="password" tab="Change Password">
+        <a-tab-pane key="password" tab="Parol o'zgartirish">
           <a-form
             ref="passwordFormRef"
             :model="passwordForm"
@@ -15,33 +15,33 @@
             @finish="handleChangePassword"
             style="max-width: 500px;"
           >
-            <a-form-item label="Current Password" name="currentPassword">
+            <a-form-item label="Hozirgi parol" name="currentPassword">
               <a-input-password
                 v-model:value="passwordForm.currentPassword"
-                placeholder="Enter current password"
+                placeholder="Hozirgi parolni kiriting"
               />
             </a-form-item>
-            <a-form-item label="New Password" name="newPassword">
+            <a-form-item label="Yangi parol" name="newPassword">
               <a-input-password
                 v-model:value="passwordForm.newPassword"
-                placeholder="Enter new password"
+                placeholder="Yangi parolni kiriting"
               />
             </a-form-item>
-            <a-form-item label="Confirm New Password" name="confirmPassword">
+            <a-form-item label="Yangi parolni tasdiqlash" name="confirmPassword">
               <a-input-password
                 v-model:value="passwordForm.confirmPassword"
-                placeholder="Confirm new password"
+                placeholder="Yangi parolni tasdiqlang"
               />
             </a-form-item>
             <a-form-item>
               <a-button type="primary" html-type="submit" :loading="loading">
-                Change Password
+                Parolni o'zgartirish
               </a-button>
             </a-form-item>
           </a-form>
         </a-tab-pane>
 
-        <a-tab-pane key="email" tab="Change Email">
+        <a-tab-pane key="email" tab="Elektron pochtani o'zgartirish">
           <a-form
             ref="emailFormRef"
             :model="emailForm"
@@ -50,31 +50,31 @@
             @finish="handleChangeEmail"
             style="max-width: 500px;"
           >
-            <a-form-item label="Current Email">
+            <a-form-item label="Hozirgi elektron pochta">
               <a-input :value="authStore.user?.email" disabled />
             </a-form-item>
-            <a-form-item label="New Email" name="newEmail">
+            <a-form-item label="Yangi elektron pochta" name="newEmail">
               <a-input
                 v-model:value="emailForm.newEmail"
                 type="email"
-                placeholder="Enter new email"
+                placeholder="Yangi elektron pochtangizni kiriting"
               />
             </a-form-item>
-            <a-form-item label="Password" name="password">
+            <a-form-item label="Parol" name="password">
               <a-input-password
                 v-model:value="emailForm.password"
-                placeholder="Enter your password to confirm"
+                placeholder="Tasdiqlash uchun parolingizni kiriting"
               />
             </a-form-item>
             <a-form-item>
               <a-button type="primary" html-type="submit" :loading="loading">
-                Change Email
+                Elektron pochtani o'zgartirish
               </a-button>
             </a-form-item>
           </a-form>
         </a-tab-pane>
 
-        <a-tab-pane key="profile" tab="Profile Picture">
+        <a-tab-pane key="profile" tab="Profil rasmi">
           <div style="max-width: 500px;">
             <a-upload
               :before-upload="beforeUpload"
@@ -93,11 +93,11 @@
                 </a-avatar>
                 <div>
                   <a-button type="primary">
-                    <UploadOutlined /> Upload Picture
+                    <UploadOutlined /> Rasm yuklash
                   </a-button>
                 </div>
                 <div style="margin-top: 8px; color: #999; font-size: 12px;">
-                  JPG, PNG or GIF. Max size: 5MB
+                  JPG, PNG yoki GIF. Maksimal hajm : 5MB
                 </div>
               </div>
             </a-upload>

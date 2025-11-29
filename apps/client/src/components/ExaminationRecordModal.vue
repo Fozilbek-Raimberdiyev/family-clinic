@@ -1,9 +1,11 @@
 <template>
   <a-modal
     v-model:open="isOpen"
-    title="Create Examination Record"
+    title="Tibbiy qayd yaratish"
     @ok="handleSubmit"
     @cancel="handleCancel"
+    okText="Yaratish"
+    cancelText="Bekor qilish"
     width="800px"
   >
     <a-form
@@ -12,10 +14,11 @@
       :rules="rules"
       layout="vertical"
     >
-      <a-form-item label="Patient" name="patientId">
+      <a-form-item label="Be'mor" name="patientId">
         <a-select
           v-model:value="formData.patientId"
-          placeholder="Select patient"
+          placeholder="Be'morni tanlang"
+          readonly
           :disabled="!!request"
         >
           <a-select-option
@@ -30,17 +33,17 @@
 
       <a-row :gutter="16">
         <a-col :span="12">
-          <a-form-item label="Examination Date" name="examinationDate">
+          <a-form-item label="Ko'rik sanasi" name="examinationDate">
             <a-date-picker
               v-model:value="formData.examinationDate"
               style="width: 100%"
-              format="YYYY-MM-DD"
+              format="YYYY-MM-DD-HH:mm:ss"
               show-time
             />
           </a-form-item>
         </a-col>
         <a-col :span="12">
-          <a-form-item label="Blood Pressure" name="bloodPressure">
+          <a-form-item label="Qon bosimi" name="bloodPressure">
             <a-input v-model:value="formData.bloodPressure" placeholder="e.g., 120/80" />
           </a-form-item>
         </a-col>
@@ -48,7 +51,7 @@
 
       <a-row :gutter="16">
         <a-col :span="8">
-          <a-form-item label="Temperature (°C)" name="temperature">
+          <a-form-item label="Harorat (°C)" name="temperature">
             <a-input-number
               v-model:value="formData.temperature"
               style="width: 100%"
@@ -59,7 +62,7 @@
           </a-form-item>
         </a-col>
         <a-col :span="8">
-          <a-form-item label="Weight (kg)" name="weight">
+          <a-form-item label="Vazn (kg)" name="weight">
             <a-input-number
               v-model:value="formData.weight"
               style="width: 100%"
@@ -69,7 +72,7 @@
           </a-form-item>
         </a-col>
         <a-col :span="8">
-          <a-form-item label="Height (cm)" name="height">
+          <a-form-item label="Bo'y (cm)" name="height">
             <a-input-number
               v-model:value="formData.height"
               style="width: 100%"
@@ -80,50 +83,50 @@
         </a-col>
       </a-row>
 
-      <a-form-item label="Symptoms" name="symptoms">
+      <a-form-item label="Simptomlar" name="symptoms">
         <a-textarea
           v-model:value="formData.symptoms"
-          placeholder="Describe symptoms"
+          placeholder="Simptomlarni tasvirlang"
           :rows="3"
         />
       </a-form-item>
 
-      <a-form-item label="Diagnosis" name="diagnosis">
+      <a-form-item label="Tashxis" name="diagnosis">
         <a-textarea
           v-model:value="formData.diagnosis"
-          placeholder="Enter diagnosis"
+          placeholder="Tashxisni yozing"
           :rows="3"
         />
       </a-form-item>
 
-      <a-form-item label="Examination Notes" name="examinationNotes">
+      <a-form-item label="Ko'rik eslatmalari" name="examinationNotes">
         <a-textarea
           v-model:value="formData.examinationNotes"
-          placeholder="Examination notes"
+          placeholder="Eslatmalarni yozing"
           :rows="3"
         />
       </a-form-item>
 
-      <a-form-item label="Treatment" name="treatment">
+      <a-form-item label="Davolash" name="treatment">
         <a-textarea
           v-model:value="formData.treatment"
-          placeholder="Treatment plan"
+          placeholder="Davolash rejasi"
           :rows="3"
         />
       </a-form-item>
 
-      <a-form-item label="Prescriptions" name="prescriptions">
+      <a-form-item label="Retsept" name="prescriptions">
         <a-textarea
           v-model:value="formData.prescriptions"
-          placeholder="Prescribed medications"
+          placeholder="Dorilar retsepti"
           :rows="2"
         />
       </a-form-item>
 
-      <a-form-item label="Recommendations" name="recommendations">
+      <a-form-item label="Tavsiyalar" name="recommendations">
         <a-textarea
           v-model:value="formData.recommendations"
-          placeholder="Recommendations for patient"
+          placeholder="Be'mor uchun tavsiyalar"
           :rows="2"
         />
       </a-form-item>
@@ -226,7 +229,7 @@ const handleSubmit = async () => {
       examinationDate: formData.value.examinationDate?.format('YYYY-MM-DD HH:mm:ss'),
     };
     await medicalExaminationApi.createRecord(submitData);
-    message.success('Examination record created successfully');
+    message.success('Tibbiy qayd muvaffaqiyatli yaratildi');
     emit('success');
   } catch (error: any) {
     if (error?.errorFields) {

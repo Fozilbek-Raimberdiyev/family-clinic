@@ -2,7 +2,7 @@
   <a-layout class="patient-portal-layout">
     <a-layout-sider v-model:collapsed="collapsed" :width="250" theme="light">
       <div class="logo" style="padding: 16px; text-align: center; font-weight: bold; border-bottom: 1px solid #f0f0f0;">
-        Patient Portal
+        <img class="w-40 h-40" src="../assets/images/logo.avif" alt="">
       </div>
       <a-menu
         v-model:selectedKeys="selectedKeys"
@@ -20,25 +20,25 @@
           <template #icon>
             <UserOutlined />
           </template>
-          My Profile
+          Profil
         </a-menu-item>
         <a-menu-item key="patient-requests">
           <template #icon>
             <FileTextOutlined />
           </template>
-          Examination Requests
+          Tibbiy ko'riklar
         </a-menu-item>
         <a-menu-item key="patient-records">
           <template #icon>
             <BookOutlined />
           </template>
-          Medical Records
+          Tibbiy qaydlar
         </a-menu-item>
         <a-menu-item key="patient-settings">
           <template #icon>
             <SettingOutlined />
           </template>
-          Settings
+          Sozlamalar
         </a-menu-item>
       </a-menu>
     </a-layout-sider>
@@ -61,7 +61,7 @@
             <template #icon><UserOutlined /></template>
           </a-avatar>
           <span>{{ patientProfile?.firstName }} {{ patientProfile?.lastName }}</span>
-          <a-button type="primary" danger @click="handleLogout">Logout</a-button>
+          <a-button type="primary" danger @click="handleLogout">Tizimdan chiqish</a-button>
         </div>
       </a-layout-header>
       <a-layout-content style="margin: 24px; padding: 24px; background: #fff; min-height: calc(100vh - 112px);">

@@ -2,7 +2,7 @@
   <div class="doctor-records-container">
     <a-card>
       <template #title>
-        <h2 class="text-2xl font-bold m-0">Medical Records (Journal)</h2>
+        <h2 class="text-2xl font-bold m-0">Tibbiy ko'rik qaydlari (Jurnal)</h2>
       </template>
       <a-spin :spinning="loadingRecords">
         <a-table
@@ -20,7 +20,7 @@
             </template>
             <template v-else-if="column.key === 'actions'">
               <a-button type="link" @click="viewRecord(record.id)">
-                View Details
+                Ko'rish
               </a-button>
             </template>
           </template>
@@ -30,7 +30,7 @@
 
     <a-modal
       v-model:open="recordDetailVisible"
-      title="Medical Record Details"
+      title="Tibbiy ko'rik ma'lumotlari"
       :footer="null"
       width="800px"
       destroy-on-close
@@ -45,53 +45,53 @@
               <template #icon><UserOutlined /></template>
             </a-avatar>
           </div>
-          <a-descriptions title="Patient Information" :column="2" bordered class="mb-4">
-            <a-descriptions-item label="Patient">
+          <a-descriptions title="Be'mor ma'lumotlari" :column="2" bordered class="mb-4">
+            <a-descriptions-item label="Be'mor">
               {{ selectedRecord.patient?.firstName }} {{ selectedRecord.patient?.lastName }}
             </a-descriptions-item>
-            <a-descriptions-item label="Family">
+            <a-descriptions-item label="Oila">
               {{ selectedRecord.patient?.family?.name || 'N/A' }}
             </a-descriptions-item>
-            <a-descriptions-item label="Examination Date">
+            <a-descriptions-item label="Ko'rik sanasi">
               {{ formatDate(selectedRecord.examinationDate) }}
             </a-descriptions-item>
-            <a-descriptions-item label="Doctor">
+            <a-descriptions-item label="Shifokor">
               Dr. {{ selectedRecord.doctor?.firstName }} {{ selectedRecord.doctor?.lastName }}
             </a-descriptions-item>
           </a-descriptions>
 
-          <a-descriptions title="Medical Details" :column="1" bordered class="mb-4">
+          <a-descriptions title="Tibbiy ma'lumotlar" :column="1" bordered class="mb-4">
             <a-descriptions-item label="Diagnosis">
               {{ selectedRecord.diagnosis }}
             </a-descriptions-item>
-            <a-descriptions-item label="Symptoms">
+            <a-descriptions-item label="Simptomlar">
               {{ selectedRecord.symptoms || 'N/A' }}
             </a-descriptions-item>
-            <a-descriptions-item label="Examination Notes">
+            <a-descriptions-item label="Ko'rik eslatmalari">
               {{ selectedRecord.examinationNotes || 'N/A' }}
             </a-descriptions-item>
-            <a-descriptions-item label="Treatment">
+            <a-descriptions-item label="Davolash">
               {{ selectedRecord.treatment || 'N/A' }}
             </a-descriptions-item>
-            <a-descriptions-item label="Prescriptions">
+            <a-descriptions-item label="Retseptlar">
               {{ selectedRecord.prescriptions || 'N/A' }}
             </a-descriptions-item>
-            <a-descriptions-item label="Recommendations">
+            <a-descriptions-item label="Tavsiyalar">
               {{ selectedRecord.recommendations || 'N/A' }}
             </a-descriptions-item>
           </a-descriptions>
 
-          <a-descriptions title="Vitals" :column="2" bordered>
-            <a-descriptions-item label="Blood Pressure">
+          <a-descriptions title="Anatomik ma'lumotlar" :column="2" bordered>
+            <a-descriptions-item label="Qon bosimi">
               {{ selectedRecord.bloodPressure || 'N/A' }}
             </a-descriptions-item>
-            <a-descriptions-item label="Temperature">
+            <a-descriptions-item label="Harorat">
               {{ selectedRecord.temperature ? `${selectedRecord.temperature} °C` : 'N/A' }}
             </a-descriptions-item>
-            <a-descriptions-item label="Weight">
+            <a-descriptions-item label="Vazn">
               {{ selectedRecord.weight ? `${selectedRecord.weight} kg` : 'N/A' }}
             </a-descriptions-item>
-            <a-descriptions-item label="Height">
+            <a-descriptions-item label="Bo'y">
               {{ selectedRecord.height ? `${selectedRecord.height} cm` : 'N/A' }}
             </a-descriptions-item>
           </a-descriptions>
@@ -115,11 +115,11 @@ const recordDetailLoading = ref(false);
 const selectedRecord = ref<any>(null);
 
 const columns = [
-  { title: 'Patient', key: 'patient' },
-  { title: 'Diagnosis', key: 'diagnosis' },
-  { title: 'Examination Date', dataIndex: 'examinationDate', key: 'examinationDate' },
-  { title: 'Treatment', dataIndex: 'treatment', key: 'treatment' },
-  { title: 'Actions', key: 'actions' },
+  { title: 'Be\'mor', key: 'patient' },
+  { title: 'Tashxis', key: 'diagnosis' },
+  { title: 'Ko\'rik sanasi', dataIndex: 'examinationDate', key: 'examinationDate' },
+  { title: 'Davolash', dataIndex: 'treatment', key: 'treatment' },
+  { title: 'Harakatlar', key: 'actions' },
 ];
 
 onMounted(async () => {

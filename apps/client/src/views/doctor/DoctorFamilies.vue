@@ -2,7 +2,7 @@
   <div class="doctor-families-container">
     <a-card>
       <template #title>
-        <h2 class="text-2xl font-bold m-0">Attached Families</h2>
+        <h2 class="text-2xl font-bold m-0">Oilalar</h2>
       </template>
       <a-spin :spinning="loadingFamilies">
         <a-table
@@ -20,7 +20,7 @@
 
           <template #expandedRowRender="{ record }">
             <div class="family-members">
-              <h3 class="text-lg font-semibold mb-2">Family Members</h3>
+              <h3 class="text-lg font-semibold mb-2">Oila a'zolari</h3>
               <a-empty v-if="!record.members || record.members.length === 0" />
               <a-list v-else :data-source="record.members">
                 <template #renderItem="{ item }">
@@ -32,9 +32,9 @@
                       <template #description>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-y-1">
                           <span><strong>Relationship:</strong> {{ item.relationshipType }}</span>
-                          <span><strong>Date of Birth:</strong> {{ item.dateOfBirth || 'N/A' }}</span>
-                          <span><strong>Email:</strong> {{ item.email || 'N/A' }}</span>
-                          <span><strong>Phone:</strong> {{ item.phoneNumber || 'N/A' }}</span>
+                          <span><strong>Tug'ilgan sanasi:</strong> {{ item.dateOfBirth || 'N/A' }}</span>
+                          <span><strong>Elektron pochta:</strong> {{ item.email || 'N/A' }}</span>
+                          <span><strong>Telefon raqami:</strong> {{ item.phoneNumber || 'N/A' }}</span>
                         </div>
                       </template>
                     </a-list-item-meta>
@@ -58,10 +58,10 @@ const families = ref<any[]>([]);
 const loadingFamilies = ref(false);
 
 const columns = [
-  { title: 'Family Name', dataIndex: 'name', key: 'name' },
-  { title: 'Phone', dataIndex: 'phoneNumber', key: 'phoneNumber' },
-  { title: 'City', dataIndex: 'city', key: 'city' },
-  { title: 'Members', key: 'membersCount' },
+  { title: 'Oila nomi', dataIndex: 'name', key: 'name' },
+  { title: 'Telefon raqami', dataIndex: 'phoneNumber', key: 'phoneNumber' },
+  { title: 'Shahar/tuman', dataIndex: 'city', key: 'city' },
+  { title: "A'zolari", key: 'membersCount' },
 ];
 
 onMounted(async () => {

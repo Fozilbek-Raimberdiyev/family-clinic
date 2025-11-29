@@ -1,10 +1,10 @@
 <template>
   <div class="families-container">
     <div class="flex justify-between items-center mb-6">
-      <h2 class="text-2xl font-bold m-0">Families</h2>
+      <h2 class="text-2xl font-bold m-0">Oilalar</h2>
       <a-button type="primary" size="large" @click="showCreateModal">
         <template #icon><PlusOutlined /></template>
-        Add Family
+        Oila qo'shish
       </a-button>
     </div>
 
@@ -19,16 +19,18 @@
           <template v-if="column.key === 'actions'">
             <a-space>
               <a-button type="link" @click="viewFamily(record.id)">
-                View
+                Ko'rish
               </a-button>
               <a-button type="link" @click="editFamily(record)">
-                Edit
+                Tahrirlash
               </a-button>
               <a-popconfirm
-                title="Are you sure you want to delete this family?"
+              okText="Ha"
+              cancelText="Yo'q"
+                title="Haqiqatan ham ushbu oilani o'chirmoqchimisiz?"
                 @confirm="deleteFamily(record.id)"
               >
-                <a-button type="link" danger>Delete</a-button>
+                <a-button type="link" danger>O'chirish</a-button>
               </a-popconfirm>
             </a-space>
           </template>
@@ -64,26 +66,26 @@ const selectedFamily = ref<Family | null>(null);
 
 const columns = [
   {
-    title: 'Family Name',
+    title: 'Oila nomi',
     dataIndex: 'name',
     key: 'name',
   },
   {
-    title: 'Phone',
+    title: 'Telefon raqami',
     dataIndex: 'phoneNumber',
     key: 'phoneNumber',
   },
   {
-    title: 'City',
+    title: 'Shahar/tuman',
     dataIndex: 'city',
     key: 'city',
   },
   {
-    title: 'Members',
+    title: 'A\'zolari',
     key: 'members',
   },
   {
-    title: 'Actions',
+    title: 'Harakat',
     key: 'actions',
     width: 200,
   },

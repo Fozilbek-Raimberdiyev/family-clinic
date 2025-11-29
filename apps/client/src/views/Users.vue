@@ -1,10 +1,10 @@
 <template>
   <div class="users-container">
     <div class="flex justify-between items-center mb-6">
-      <h2 class="text-2xl font-bold m-0">Users</h2>
+      <h2 class="text-2xl font-bold m-0">Be'morlar</h2>
       <a-button type="primary" size="large" @click="showCreateModal">
         <template #icon><PlusOutlined /></template>
-        Add User
+        Be'mor qo'shish
       </a-button>
     </div>
 
@@ -24,19 +24,19 @@
           </template>
           <template v-else-if="column.key === 'family'">
             <a-button type="link" @click="viewFamily(record.familyId)">
-              View Family
+              Oilani ko'rish
             </a-button>
           </template>
           <template v-else-if="column.key === 'actions'">
             <a-space>
               <a-button type="link" @click="editUser(record)">
-                Edit
+                Tahrirlash
               </a-button>
               <a-popconfirm
                 title="Are you sure you want to delete this user?"
                 @confirm="deleteUser(record.id)"
               >
-                <a-button type="link" danger>Delete</a-button>
+                <a-button type="link" danger>O'chirish</a-button>
               </a-popconfirm>
             </a-space>
           </template>
@@ -70,34 +70,34 @@ const selectedUser = ref<User | null>(null);
 
 const columns = [
   {
-    title: 'Name',
+    title: 'Ismi',
     key: 'name',
   },
   {
-    title: 'Date of Birth',
+    title: 'Tug\'ilgan sanasi',
     dataIndex: 'dateOfBirth',
     key: 'dateOfBirth',
   },
   {
-    title: 'Age',
+    title: 'Yoshi',
     key: 'age',
   },
   {
-    title: 'Gender',
+    title: 'Jinsi',
     dataIndex: 'gender',
     key: 'gender',
   },
   {
-    title: 'National ID',
+    title: 'Millati',
     dataIndex: 'nationalId',
     key: 'nationalId',
   },
   {
-    title: 'Family',
+    title: 'Oilasi',
     key: 'family',
   },
   {
-    title: 'Actions',
+    title: 'Harakatlar',
     key: 'actions',
     width: 150,
   },

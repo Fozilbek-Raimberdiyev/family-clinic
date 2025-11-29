@@ -2,7 +2,11 @@
   <div class="login-container">
     <a-card class="login-card" :bordered="false">
       <template #title>
-        <h2 class="text-center text-2xl font-bold">Login</h2>
+        <div class="flex items-center justify-center">
+            <img src="../assets/images/logo.avif" class="w-20 h-20 texce" alt="">
+        </div>
+      
+        <h2 class="text-center text-2xl font-bold">Tizimga kirish</h2>
       </template>
       <a-form @submit.prevent
         :model="formData"
@@ -10,18 +14,17 @@
         @finish="handleSubmit"
         layout="vertical"
       >
-        <a-form-item label="Email" name="email">
+        <a-form-item label="Elektron pochta" name="email">
           <a-input
             v-model:value="formData.email"
             type="email"
-            placeholder="Enter your email"
-            size="large"
+             size="large"
           />
         </a-form-item>
-        <a-form-item label="Password" name="password">
+        <a-form-item label="Parol" name="password">
           <a-input-password
             v-model:value="formData.password"
-            placeholder="Enter your password"
+            placeholder="Parolingizni kiriting"
             size="large"
           />
         </a-form-item>
@@ -88,7 +91,7 @@ const handleSubmit = async () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: url("../assets/images/login-bg.jpg") center center / cover no-repeat;
 }
 
 .login-card {

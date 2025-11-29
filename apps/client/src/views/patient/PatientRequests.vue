@@ -2,7 +2,7 @@
   <div class="patient-requests-container">
     <a-card>
       <template #title>
-        <h2 class="text-2xl font-bold m-0">Examination Requests</h2>
+        <h2 class="text-2xl font-bold m-0">Tibbiy ko'rik so'rovlari</h2>
       </template>
       <a-spin :spinning="loadingRequests">
         <a-table
@@ -16,7 +16,7 @@
               Dr. {{ record.doctor?.firstName }} {{ record.doctor?.lastName }}
             </template>
             <template v-else-if="column.key === 'status'">
-              <a-tag :color="getStatusColor(record.status)">{{ record.status }}</a-tag>
+              <a-tag :color="getStatusColor(record.status)">{{ record.status=='pending' ? "Jarayonda" : record.status=='accepted' ? "Qabul qilingan" : record.status=='rejected' ? "Rad qilingan" : record.status=='completed' ? "Tugallangan" : '' }}</a-tag>
             </template>
             <template v-else-if="column.key === 'actions'">
               <a-space>
@@ -25,7 +25,7 @@
                   type="link"
                   @click="updateRequestStatus(record.id, 'accepted')"
                 >
-                  Accept
+                  Qabul qilish
                 </a-button>
                 <a-button
                   v-if="record.status === 'pending'"
@@ -33,7 +33,7 @@
                   danger
                   @click="updateRequestStatus(record.id, 'rejected')"
                 >
-                  Reject
+                  Rad qilish
                 </a-button>
               </a-space>
             </template>
@@ -53,12 +53,12 @@ const requests = ref([]);
 const loadingRequests = ref(false);
 
 const columns = [
-  { title: 'Doctor', key: 'doctor' },
-  { title: 'Reason', dataIndex: 'reason', key: 'reason' },
-  { title: 'Status', key: 'status' },
-  { title: 'Requested Date', dataIndex: 'requestedDate', key: 'requestedDate' },
-  { title: 'Scheduled Date', dataIndex: 'scheduledDate', key: 'scheduledDate' },
-  { title: 'Actions', key: 'actions' },
+  { title: 'Shifokor', key: 'doctor' },
+  { title: 'Sabab', dataIndex: 'reason', key: 'reason' },
+  { title: 'Holat', key: 'status' },
+  { title: 'Yuborilgan sana', dataIndex: 'requestedDate', key: 'requestedDate' },
+  { title: 'Rejalashtirilgan sana', dataIndex: 'scheduledDate', key: 'scheduledDate' },
+  { title: 'Harakatlar', key: 'actions' },
 ];
 
 onMounted(async () => {

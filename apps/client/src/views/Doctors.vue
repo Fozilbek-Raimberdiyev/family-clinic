@@ -1,10 +1,10 @@
 <template>
   <div class="doctors-container">
     <div class="flex justify-between items-center mb-6">
-      <h2 class="text-2xl font-bold m-0">Doctors</h2>
+      <h2 class="text-2xl font-bold m-0">Shifokorlar</h2>
       <a-button type="primary" size="large" @click="showCreateModal">
         <template #icon><PlusOutlined /></template>
-        Add Doctor
+        Shifokor qo'shish
       </a-button>
     </div>
 
@@ -28,13 +28,13 @@
           <template v-else-if="column.key === 'actions'">
             <a-space>
               <a-button type="link" @click="editDoctor(record)">
-                Edit
+                Tahrirlash
               </a-button>
-              <a-popconfirm
-                title="Are you sure you want to delete this doctor?"
+              <a-popconfirm okText="Ha" cancelText="Yo'q"
+                title="Haqiqatan ham ushbu shifokorni o'chirmoqchimisiz?"
                 @confirm="deleteDoctor(record.id)"
               >
-                <a-button type="link" danger>Delete</a-button>
+                <a-button type="link" danger>O'chirish</a-button>
               </a-popconfirm>
             </a-space>
           </template>
@@ -65,34 +65,34 @@ const selectedDoctor = ref<Doctor | null>(null);
 
 const columns = [
   {
-    title: 'Name',
+    title: 'Ismi',
     key: 'name',
   },
   {
-    title: 'Specialization',
+    title: 'Mutaxassisligi',
     key: 'specialization',
   },
   {
-    title: 'License Number',
+    title: 'Litsenziya raqami',
     dataIndex: 'licenseNumber',
     key: 'licenseNumber',
   },
   {
-    title: 'Phone',
+    title: 'Telefon raqami',
     dataIndex: 'phoneNumber',
     key: 'phoneNumber',
   },
   {
-    title: 'Email',
+    title: 'Elektron pochta',
     dataIndex: 'email',
     key: 'email',
   },
   {
-    title: 'Families',
+    title: 'Biriktirilgan oilalari soni',
     key: 'families',
   },
   {
-    title: 'Actions',
+    title: 'Harakatlar',
     key: 'actions',
     width: 150,
   },

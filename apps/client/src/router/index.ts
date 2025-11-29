@@ -1,27 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import { requireAuth, requireRole } from './guards';
-import Home from '../views/Home.vue';
-import Login from '../views/Login.vue';
-import Families from '../views/Families.vue';
-import FamilyDetail from '../views/FamilyDetail.vue';
-import Users from '../views/Users.vue';
-import Doctors from '../views/Doctors.vue';
-import AdminPortal from '../views/AdminPortal.vue';
-import AdminDashboard from '../views/AdminDashboard.vue';
-import AdminUserManagement from '../views/AdminUserManagement.vue';
-import AdminPortalLayout from '../components/AdminPortalLayout.vue';
-import DoctorPortalLayout from '../components/DoctorPortalLayout.vue';
-import PatientPortalLayout from '../components/PatientPortalLayout.vue';
-import DoctorDashboard from '../views/doctor/DoctorDashboard.vue';
-import DoctorPatients from '../views/doctor/DoctorPatients.vue';
-import DoctorRequests from '../views/doctor/DoctorRequests.vue';
-import DoctorRecords from '../views/doctor/DoctorRecords.vue';
-import DoctorFamilies from '../views/doctor/DoctorFamilies.vue';
-import PatientDashboard from '../views/patient/PatientDashboard.vue';
-import PatientProfile from '../views/patient/PatientProfile.vue';
-import PatientRequests from '../views/patient/PatientRequests.vue';
-import PatientRecords from '../views/patient/PatientRecords.vue';
-import Settings from '../views/Settings.vue';
+import { requireRole } from './guards';
 
 const router = createRouter({
   history: createWebHistory(),
@@ -29,122 +7,128 @@ const router = createRouter({
     {
       path: '/login',
       name: 'login',
-      component: Login,
+      component: () => import('../views/Login.vue'),
       meta: { public: true },
     },
+
+    // Doctor portal
     {
       path: '/portal/doctor',
-      component: DoctorPortalLayout,
+      component: () => import('../components/DoctorPortalLayout.vue'),
       beforeEnter: requireRole(['doctor']),
       children: [
         {
           path: '',
           name: 'doctor-dashboard',
-          component: DoctorDashboard,
+          component: () => import('../views/doctor/DoctorDashboard.vue'),
         },
         {
           path: 'patients',
           name: 'doctor-patients',
-          component: DoctorPatients,
+          component: () => import('../views/doctor/DoctorPatients.vue'),
         },
         {
           path: 'families',
           name: 'doctor-families',
-          component: DoctorFamilies,
+          component: () => import('../views/doctor/DoctorFamilies.vue'),
         },
         {
           path: 'requests',
           name: 'doctor-requests',
-          component: DoctorRequests,
+          component: () => import('../views/doctor/DoctorRequests.vue'),
         },
         {
           path: 'records',
           name: 'doctor-records',
-          component: DoctorRecords,
+          component: () => import('../views/doctor/DoctorRecords.vue'),
         },
         {
           path: 'settings',
           name: 'doctor-settings',
-          component: Settings,
+          component: () => import('../views/Settings.vue'),
         },
       ],
     },
+
+    // Patient portal
     {
       path: '/portal/patient',
-      component: PatientPortalLayout,
+      component: () => import('../components/PatientPortalLayout.vue'),
       beforeEnter: requireRole(['patient']),
       children: [
         {
           path: '',
           name: 'patient-dashboard',
-          component: PatientDashboard,
+          component: () => import('../views/patient/PatientDashboard.vue'),
         },
         {
           path: 'profile',
           name: 'patient-profile',
-          component: PatientProfile,
+          component: () => import('../views/patient/PatientProfile.vue'),
         },
         {
           path: 'requests',
           name: 'patient-requests',
-          component: PatientRequests,
+          component: () => import('../views/patient/PatientRequests.vue'),
         },
         {
           path: 'records',
           name: 'patient-records',
-          component: PatientRecords,
+          component: () => import('../views/patient/PatientRecords.vue'),
         },
         {
           path: 'settings',
           name: 'patient-settings',
-          component: Settings,
+          component: () => import('../views/Settings.vue'),
         },
       ],
     },
+
+    // Admin portal
     {
       path: '/portal/admin',
-      component: AdminPortalLayout,
+      component: () => import('../components/AdminPortalLayout.vue'),
       beforeEnter: requireRole(['admin']),
       children: [
         {
           path: '',
           name: 'admin-portal',
-          component: AdminPortal,
+          component: () => import('../views/AdminPortal.vue'),
         },
         {
           path: 'dashboard',
           name: 'admin-dashboard',
-          component: AdminDashboard,
+          component: () => import('../views/AdminDashboard.vue'),
         },
         {
           path: 'settings',
           name: 'admin-settings',
-          component: Settings,
+          component: () => import('../views/Settings.vue'),
         },
         {
           path: 'users',
           name: 'admin-users',
-          component: AdminUserManagement,
+          component: () => import('../views/AdminUserManagement.vue'),
         },
         {
           path: 'families',
           name: 'families',
-          component: Families,
+          component: () => import('../views/Families.vue'),
         },
         {
           path: 'families/:id',
           name: 'family-detail',
-          component: FamilyDetail,
+          component: () => import('../views/FamilyDetail.vue'),
         },
         {
           path: 'users-list',
           name: 'users',
-          component: Users,
+          component: () => import('../views/Users.vue'),
         },
         {
           path: 'doctors',
           name: 'doctors',
-          component: Doctors,
+          component: () => import('../views/Doctors.vue'),
         },
       ],
     },
@@ -152,4 +136,3 @@ const router = createRouter({
 });
 
 export default router;
-

@@ -2,7 +2,7 @@
   <a-layout class="admin-portal-layout">
     <a-layout-sider v-model:collapsed="collapsed" :width="250" theme="light">
       <div class="logo" style="padding: 16px; text-align: center; font-weight: bold; border-bottom: 1px solid #f0f0f0;">
-        Admin Portal
+        <img src="../assets/images/logo.avif" class="w-40 h-40" alt="">
       </div>
       <a-menu
         v-model:selectedKeys="selectedKeys"
@@ -14,7 +14,7 @@
           <template #icon>
             <DashboardOutlined />
           </template>
-          Overview
+          Umumiy
         </a-menu-item>
         <a-menu-item key="admin-dashboard">
           <template #icon>
@@ -26,31 +26,31 @@
           <template #icon>
             <UserOutlined />
           </template>
-          User Management
+          Foydalanuvchilar boshqaruvi
         </a-menu-item>
         <a-menu-item key="families">
           <template #icon>
             <TeamOutlined />
           </template>
-          Families
+          Oilalar
         </a-menu-item>
         <a-menu-item key="users">
           <template #icon>
             <UserOutlined />
           </template>
-          Users List
+          Be'morlar
         </a-menu-item>
         <a-menu-item key="doctors">
           <template #icon>
             <MedicineBoxOutlined />
           </template>
-          Doctors
+          Shifokorlar
         </a-menu-item>
         <a-menu-item key="admin-settings">
           <template #icon>
             <SettingOutlined />
           </template>
-          Settings
+          Sozlamalar
         </a-menu-item>
       </a-menu>
     </a-layout-sider>
@@ -72,7 +72,7 @@
             <template #icon><UserOutlined /></template>
           </a-avatar>
           <span>{{ authStore.user?.email }}</span>
-          <a-button type="primary" danger @click="handleLogout">Logout</a-button>
+          <a-button type="primary" danger @click="handleLogout">Tizimdan chiqish</a-button>
         </div>
       </a-layout-header>
       <a-layout-content style="margin: 24px; padding: 24px; background: #fff; min-height: calc(100vh - 112px);">

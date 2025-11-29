@@ -2,7 +2,7 @@
   <div class="doctor-patients-container">
     <a-card>
       <template #title>
-        <h2 class="text-2xl font-bold m-0">My Patients</h2>
+        <h2 class="text-2xl font-bold m-0">Be'morlar</h2>
       </template>
       <a-spin :spinning="loadingPatients">
         <a-table
@@ -15,9 +15,12 @@
             <template v-if="column.key === 'family'">
               {{ record.family?.name || 'N/A' }}
             </template>
+            <template v-if="column.key === 'gender'">
+              {{ record.gender ==='male' ? 'Erkak' : 'Ayol' }}
+            </template>
             <template v-else-if="column.key === 'actions'">
               <a-button type="link" @click="viewPatient(record)">
-                View Details
+                Ko'rish
               </a-button>
             </template>
           </template>
@@ -27,7 +30,7 @@
 
     <a-modal
       v-model:open="patientDetailVisible"
-      title="Patient Details"
+      title="Be'mor ma'lumotlari"
       :footer="null"
       width="700px"
       destroy-on-close
@@ -41,35 +44,35 @@
             <template #icon><UserOutlined /></template>
           </a-avatar>
         </div>
-        <a-descriptions title="Personal Information" :column="2" bordered class="mb-4">
-          <a-descriptions-item label="Name">
+        <a-descriptions title="Shaxsiy ma'lumotlar" :column="2" bordered class="mb-4">
+          <a-descriptions-item label="Ism sharifi">
             {{ selectedPatient.firstName }} {{ selectedPatient.lastName }}
           </a-descriptions-item>
-          <a-descriptions-item label="Relationship">
+          <!-- <a-descriptions-item label="Relationship">
             {{ selectedPatient.relationshipType || 'N/A' }}
-          </a-descriptions-item>
-          <a-descriptions-item label="Date of Birth">
+          </a-descriptions-item> -->
+          <a-descriptions-item label="Tug'ilgan sanasi">
             {{ formatDate(selectedPatient.dateOfBirth) }}
           </a-descriptions-item>
-          <a-descriptions-item label="Gender">
-            {{ selectedPatient.gender }}
+          <a-descriptions-item label="Jinsi">
+            {{ selectedPatient.gender ==='male' ? 'Erkak' : 'Ayol' }}
           </a-descriptions-item>
         </a-descriptions>
 
-        <a-descriptions title="Contact" :column="2" bordered class="mb-4">
-          <a-descriptions-item label="Email">
+        <a-descriptions title="Bog'lanish" :column="2" bordered class="mb-4">
+          <a-descriptions-item label="Elektron pochta">
             {{ selectedPatient.email || 'N/A' }}
           </a-descriptions-item>
-          <a-descriptions-item label="Phone">
+          <a-descriptions-item label="Telefon raqam">
             {{ selectedPatient.phoneNumber || 'N/A' }}
           </a-descriptions-item>
         </a-descriptions>
 
-        <a-descriptions title="Family Information" :column="1" bordered>
-          <a-descriptions-item label="Family">
+        <a-descriptions title="Oila ma'lumotlari" :column="1" bordered>
+          <a-descriptions-item label="Oila">
             {{ selectedPatient.family?.name || 'N/A' }}
           </a-descriptions-item>
-          <a-descriptions-item label="Family Members">
+          <a-descriptions-item label="Oila a'zolari">
             <a-tag
               v-for="member in selectedPatient.family?.members || []"
               :key="member.id"
@@ -97,12 +100,12 @@ const patientDetailVisible = ref(false);
 const selectedPatient = ref<any>(null);
 
 const columns = [
-  { title: 'First Name', dataIndex: 'firstName', key: 'firstName' },
-  { title: 'Last Name', dataIndex: 'lastName', key: 'lastName' },
-  { title: 'Date of Birth', dataIndex: 'dateOfBirth', key: 'dateOfBirth' },
-  { title: 'Gender', dataIndex: 'gender', key: 'gender' },
-  { title: 'Family', key: 'family' },
-  { title: 'Actions', key: 'actions' },
+  { title: 'Ismi', dataIndex: 'firstName', key: 'firstName' },
+  { title: 'Familiyasi', dataIndex: 'lastName', key: 'lastName' },
+  { title: "Tug'ilgan sanasi", dataIndex: 'dateOfBirth', key: 'dateOfBirth' },
+  { title: 'Jinsi', dataIndex: 'gender', key: 'gender' },
+  { title: 'Oila', key: 'family' },
+  { title: 'Harakatlar', key: 'actions' },
 ];
 
 onMounted(async () => {

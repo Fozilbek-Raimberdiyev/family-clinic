@@ -4,31 +4,31 @@
       <template #title>
         <h2 class="text-2xl font-bold m-0">Dashboard</h2>
       </template>
-      <p class="text-gray-600">Welcome, {{ patientProfile?.firstName }} {{ patientProfile?.lastName }}</p>
+      <p class="text-gray-600">Xush kelibsiz, {{ patientProfile?.firstName }} {{ patientProfile?.lastName }}</p>
     </a-card>
 
     <!-- Dashboard Statistics -->
     <a-row :gutter="[16, 16]" class="mb-6" v-if="stats">
       <a-col :xs="24" :sm="8">
-        <a-statistic title="Total Requests" :value="stats.totalRequests" />
+        <a-statistic title="Jami tibbiy ko'rik so'rovlari" :value="stats.totalRequests" />
       </a-col>
       <a-col :xs="24" :sm="8">
-        <a-statistic title="Total Records" :value="stats.totalRecords" />
+        <a-statistic title="Jami tibbiy ko'rik qaydlari" :value="stats.totalRecords" />
       </a-col>
       <a-col :xs="24" :sm="8">
-        <a-statistic title="Pending Requests" :value="stats.statusCounts?.pending || 0" />
+        <a-statistic title="Jarayondagi tibbiy ko'rik so'rovlari" :value="stats.statusCounts?.pending || 0" />
       </a-col>
     </a-row>
 
     <!-- Charts -->
     <a-row :gutter="[16, 16]" class="mb-6" v-if="stats">
       <a-col :xs="24" :md="12">
-        <a-card title="Request Status Distribution">
+        <a-card title="Tibbiy ko'rik so'rovlari (holatlar kesimida)">
           <div ref="requestStatusChartRef" style="height: 300px"></div>
         </a-card>
       </a-col>
       <a-col :xs="24" :md="12">
-        <a-card title="Records by Month">
+        <a-card title="Tibbiy ko'rik qaydlari (oy kesimida)">
           <div ref="recordsChartRef" style="height: 300px"></div>
         </a-card>
       </a-col>
@@ -92,10 +92,10 @@ const renderCharts = () => {
   }
   requestStatusChart = new Pie(requestStatusChartRef.value, {
     data: [
-      { type: 'Pending', value: stats.value.statusCounts?.pending || 0 },
-      { type: 'Accepted', value: stats.value.statusCounts?.accepted || 0 },
-      { type: 'Rejected', value: stats.value.statusCounts?.rejected || 0 },
-      { type: 'Completed', value: stats.value.statusCounts?.completed || 0 },
+      { type: 'Jarayonda', value: stats.value.statusCounts?.pending || 0 },
+      { type: 'Qabul qilingan', value: stats.value.statusCounts?.accepted || 0 },
+      { type: 'Rad qilingan', value: stats.value.statusCounts?.rejected || 0 },
+      { type: 'Yakunlangan', value: stats.value.statusCounts?.completed || 0 },
     ],
     angleField: 'value',
     colorField: 'type',

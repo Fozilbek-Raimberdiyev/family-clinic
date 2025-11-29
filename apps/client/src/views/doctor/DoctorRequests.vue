@@ -2,10 +2,10 @@
   <div class="doctor-requests-container">
     <a-card>
       <template #title>
-        <h2 class="text-2xl font-bold m-0">Examination Requests</h2>
+        <h2 class="text-2xl font-bold m-0">Tibbiy ko'rik so'rovlari</h2>
       </template>
       <a-button type="primary" @click="showCreateRequestModal" class="mb-4">
-        Create Request
+        So'rov yaratish
       </a-button>
       <a-spin :spinning="loadingRequests">
         <a-table
@@ -19,7 +19,7 @@
               {{ record.patient?.firstName }} {{ record.patient?.lastName }}
             </template>
             <template v-else-if="column.key === 'status'">
-              <a-tag :color="getStatusColor(record.status)">{{ record.status }}</a-tag>
+              <a-tag :color="getStatusColor(record.status)">{{ record.status ==='pending' ? "Jarayonda" : record.status ==='accepted' ? "Qabul qilingan" : record.status ==='rejected' ? "Rad qilingan" : record.status ==='completed' ? "Tugallangan" : '' }}</a-tag>
             </template>
             <template v-else-if="column.key === 'actions'">
               <a-button
@@ -27,7 +27,7 @@
                 type="link"
                 @click="createRecord(record)"
               >
-                Create Record
+                Qayd yaratish
               </a-button>
             </template>
           </template>
@@ -65,12 +65,12 @@ const recordModalVisible = ref(false);
 const selectedRequest = ref(null);
 
 const columns = [
-  { title: 'Patient', key: 'patient' },
-  { title: 'Reason', dataIndex: 'reason', key: 'reason' },
-  { title: 'Status', key: 'status' },
-  { title: 'Requested Date', dataIndex: 'requestedDate', key: 'requestedDate' },
-  { title: 'Scheduled Date', dataIndex: 'scheduledDate', key: 'scheduledDate' },
-  { title: 'Actions', key: 'actions' },
+  { title: 'Be\'mor', key: 'patient' },
+  { title: 'Sabab', dataIndex: 'reason', key: 'reason' },
+  { title: 'Holat', key: 'status' },
+  { title: 'So\'rov yuborilgan sana', dataIndex: 'requestedDate', key: 'requestedDate' },
+  { title: 'Rejalashtirilgan sana', dataIndex: 'scheduledDate', key: 'scheduledDate' },
+  { title: 'Harakatlar', key: 'actions' },
 ];
 
 onMounted(async () => {
